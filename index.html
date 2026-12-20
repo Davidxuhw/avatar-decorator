@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>头像装饰 — 圣诞 / 新年 / 春节</title>
+<meta name="description" content="一张照片，玩转每个节日。浏览器本地处理，实时方形/微信圆角/圆形裁切预览，无水印导出。">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="landing-page">
+<a class="skip" href="#themes">跳转到节日主题</a>
+<main class="landing">
+  <div class="glass-card">
+    <div class="glass-inner">
+      <div class="orb-deco" aria-hidden="true"><span class="orb-halo"></span><span class="orb-core"></span><span class="orb-ring"></span></div>
+      <p class="eyebrow"><span class="dot"></span>100% 浏览器本地 · 零上传 · 无水印</p>
+      <h1>头像装饰</h1>
+      <p class="hero-desc">一张照片，玩转每个节日。毛绒圣诞帽、香槟金框、丁未羊年福印——全部在你的浏览器里本地编辑，实时查看方形、微信圆角、圆形三种裁切效果。</p>
+
+      <div class="stack-wrap">
+        <div class="stack" aria-label="同一张人像头像的四种节日效果">
+          <a class="stack-item" href="studio.html?theme=christmas" data-go="christmas" title="原图 · 做圣诞头像"><img src="assets/hero-1-original.webp" alt="原始人像头像" width="138" height="138"><span class="stack-tag">原图</span></a>
+          <a class="stack-item" href="studio.html?theme=christmas" data-go="christmas" title="圣诞头像装饰"><img src="assets/hero-2-xmas.webp" alt="圣诞装饰人像头像" width="138" height="138"><span class="stack-tag">圣诞</span></a>
+          <a class="stack-item" href="studio.html?theme=newyear" data-go="newyear" title="新年头像装饰"><img src="assets/hero-3-newyear.webp" alt="新年装饰人像头像" width="138" height="138"><span class="stack-tag">新年</span></a>
+          <a class="stack-item" href="studio.html?theme=cny" data-go="cny" title="春节头像装饰"><img src="assets/hero-4-cny.webp" alt="春节装饰人像头像" width="138" height="138"><span class="stack-tag">春节</span></a>
+        </div>
+        <div class="festival-pills" id="themes" aria-label="选择节日头像装饰">
+          <a class="festival-pill pill-xmas" href="studio.html?theme=christmas" data-go="christmas"><span class="fp-dot"></span>圣诞头像装饰<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="festival-pill pill-newyear" href="studio.html?theme=newyear" data-go="newyear"><span class="fp-dot"></span>新年头像装饰<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="festival-pill pill-cny" href="studio.html?theme=cny" data-go="cny"><span class="fp-dot"></span>春节头像装饰<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="quick-upload">
+          <button type="button" id="hubUpload" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>先上传我的照片</span></button>
+          <button type="button" id="hubClear" class="btn" hidden>清除已选照片</button>
+          <input type="file" id="hubFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        </div>
+        <p class="photo-status" id="hubStatus" hidden></p>
+      </div>
+
+      <div class="card-divider"></div>
+
+      <div class="howto-block">
+        <p class="eyebrow">使用说明</p>
+        <h2>不到一分钟，换上节日头像</h2>
+        <div class="howto-text">
+          <p><strong>1. 选节日。</strong>点上方的胶囊进入圣诞、新年或春节头像装饰；也可以先上传照片，切换主题时照片会跟着走。</p>
+          <p><strong>2. 做头像。</strong>点一个模板一键出图，或自由叠加帽子、边框、徽章和祝福文字，拖动、缩放、旋转、镜像贴合头型；顶部信息不够时，在「照片与背景」里把照片缩到 80%–90%，帽子会更自然。</p>
+          <p><strong>3. 导出来。</strong>核对方形、微信圆角、圆形三种裁切预览，下载无水印 1024×1024 或 512×512 的高清图片；圆形/圆角可选透明背景，手机端长按图片即可保存到相册。</p>
+          <p class="howto-note">全部处理都在浏览器本地完成，照片不上传、无水印、无需登录。想要方形还是圆形，在画布下方的三个预览里点一下即可，导出会跟着你选的形状走。</p>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="brand"><span class="brand-mark">✦</span> 头像装饰</span>
+        <span>一张照片，玩转每个节日 · 本地处理 · 无水印</span>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+  const toast = (m) => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2200); };
+  const hubFile = document.getElementById('hubFile');
+  const hubClear = document.getElementById('hubClear');
+  const hubStatus = document.getElementById('hubStatus');
+  document.getElementById('hubUpload').onclick = () => hubFile.click();
+  hubFile.onchange = () => {
+    if (!hubFile.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try { localStorage.setItem('avd-preload-photo', e.target.result); } catch (_) {}
+      hubStatus.textContent = '✓ 照片已在本地暂存，进入任意头像装饰即可直接使用。';
+      hubStatus.hidden = false;
+      hubClear.hidden = false;
+      toast('照片已在本地暂存');
+    };
+    reader.readAsDataURL(hubFile.files[0]);
+  };
+  hubClear.onclick = () => {
+    localStorage.removeItem('avd-preload-photo');
+    hubStatus.hidden = true; hubClear.hidden = true; hubFile.value = '';
+    toast('已清除暂存照片');
+  };
+  if (localStorage.getItem('avd-preload-photo')) { hubStatus.textContent = '✓ 检测到本地暂存的照片，进入头像装饰即可使用。'; hubStatus.hidden = false; hubClear.hidden = false; }
+
+  // 节日入口：点击胶囊/头像都弹即时反馈 + JS 主动跳转（防预览面板拦截 <a> 默认跳转）
+  const themeName = { christmas: '圣诞', newyear: '新年', cny: '春节' };
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-go]');
+    if (!el) return;
+    const theme = el.dataset.go;
+    e.preventDefault();
+    toast('正在打开' + themeName[theme] + '头像装饰…');
+    const target = 'studio.html?theme=' + theme;
+    setTimeout(() => { window.location.href = target; }, 180);
+  });
+</script>
+</body>
+</html>

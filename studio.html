@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>头像装饰 — 圣诞 / 新年 / 春节</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="studio-page">
+<a class="skip" href="#studio">跳转到编辑器</a>
+<main>
+  <section class="hero">
+    <div class="hero-dots"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-inner">
+      <h1 id="studioTitle">圣诞头像装饰</h1>
+    </div>
+  </section>
+
+  <section class="section" id="studio" style="padding-block:26px 44px">
+    <div class="container">
+      <div class="studio-switch">
+        <div class="pills" id="themePills">
+          <a class="pill" href="index.html">首页</a>
+          <a class="pill" href="studio.html?theme=christmas" data-theme="christmas">圣诞</a>
+          <a class="pill" href="studio.html?theme=newyear" data-theme="newyear">新年</a>
+          <a class="pill" href="studio.html?theme=cny" data-theme="cny">春节</a>
+        </div>
+        <span class="hint">你上传的照片会在各节日页面间本地保留</span>
+      </div>
+
+      <div class="workbench">
+        <!-- LEFT RAIL -->
+        <aside class="panel left-rail">
+          <div class="rail-tabs" id="railTabs" role="tablist">
+            <button class="rail-tab" role="tab" data-tab="templates" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>模板</span></button>
+            <button class="rail-tab" role="tab" data-tab="hats" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17h16l-2-8-6-5-6 5-2 8Z"/><circle cx="19" cy="9" r="2"/></svg><span>帽子道具</span></button>
+            <button class="rail-tab" role="tab" data-tab="frames" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6" stroke-dasharray="3 3"/></svg><span>边框</span></button>
+            <button class="rail-tab" role="tab" data-tab="badges" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.3 6.7 19.1l1-5.8-4.2-4.1 5.9-.9Z"/></svg><span>贴纸徽章</span></button>
+            <button class="rail-tab" role="tab" data-tab="text" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>自定义文字</span></button>
+            <button class="rail-tab" role="tab" data-tab="photo" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg><span>照片与背景</span></button>
+          </div>
+          <div class="rail-divider"></div>
+          <div>
+            <p class="rail-label">混搭节日素材包</p>
+            <div class="pack-pills" id="packPills">
+              <button class="pack-pill" data-pack="christmas" aria-pressed="false"><span>圣诞</span><small>22</small></button>
+              <button class="pack-pill" data-pack="newyear" aria-pressed="false"><span>新年</span><small>16</small></button>
+              <button class="pack-pill" data-pack="cny" aria-pressed="false"><span>春节</span><small>20</small></button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- CENTER -->
+        <div class="panel center-stage">
+          <div class="stage-toolbar">
+            <div class="stage-group">
+              <button type="button" id="uploadBtn" class="btn btn-primary btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>上传照片</span></button>
+              <button type="button" id="undoBtn" class="btn btn-sm" disabled>撤销</button>
+              <button type="button" id="redoBtn" class="btn btn-sm" disabled>重做</button>
+            </div>
+            <div class="stage-group">
+              <button type="button" id="compareBtn" class="btn btn-sm">对比原图</button>
+              <button type="button" id="clearBtn" class="btn btn-sm">清空装饰</button>
+            </div>
+            <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          </div>
+
+          <div class="canvas-shell" id="canvasShell">
+            <canvas id="canvas" class="canvas" width="1024" height="1024" aria-label="头像编辑画布"></canvas>
+            <div class="canvas-empty" id="canvasEmpty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+              <p>上传照片，或从右侧选一个示例</p>
+              <span>支持拖拽图片到画布 · 本地处理不上传</span>
+            </div>
+          </div>
+
+          <div class="quickbar" id="quickbar"></div>
+
+          <div class="multi-preview" id="multiPreview">
+            <button type="button" class="preview-slot" data-guide="none" aria-pressed="false"><canvas class="preview-thumb preview-square" id="prevSquare" width="200" height="200"></canvas><span class="preview-label">方形 1:1</span></button>
+            <button type="button" class="preview-slot" data-guide="rounded" aria-pressed="false"><canvas class="preview-thumb preview-rounded" id="prevRounded" width="200" height="200"></canvas><span class="preview-label">圆角（微信）</span></button>
+            <button type="button" class="preview-slot" data-guide="circle" aria-pressed="true"><canvas class="preview-thumb preview-circle" id="prevCircle" width="200" height="200"></canvas><span class="preview-label">圆形头像</span></button>
+          </div>
+
+          <nav class="mobile-bar" id="mobileBar">
+            <button class="mob-btn" data-mob="templates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>模板</span></button>
+            <button class="mob-btn" data-mob="hats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17h16l-2-8-6-5-6 5-2 8Z"/><circle cx="19" cy="9" r="2"/></svg><span>帽子</span></button>
+            <button class="mob-btn" data-mob="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg><span>照片</span></button>
+            <button class="mob-btn" data-mob="badges"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m12 3 2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.3 6.7 19.1l1-5.8-4.2-4.1 5.9-.9Z"/></svg><span>贴纸</span></button>
+            <button class="mob-btn" data-mob="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>文字</span></button>
+            <button class="mob-btn" data-mob="frames"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6" stroke-dasharray="3 3"/></svg><span>边框</span></button>
+            <button class="mob-btn is-primary" data-mob="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg><span>导出</span></button>
+          </nav>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="sheet-backdrop" id="sheetBackdrop"></div>
+        <aside class="panel right-panel" id="rightPanel">
+          <div class="panel-head">
+            <h2 class="panel-title" id="panelTitle">模板</h2>
+            <button type="button" class="icon-btn sheet-close" id="sheetClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          </div>
+          <div class="panel-scroll" id="panelBody"></div>
+          <div class="export-box">
+            <div class="export-row">
+              <button type="button" id="exportBtn" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg><span>导出高清头像</span></button>
+              <button type="button" id="exportSizeBtn" class="btn" title="切换导出尺寸">1024</button>
+            </div>
+            <div class="export-meta">无水印 · 高清导出 · 手机端可长按保存</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="brand"><span class="brand-mark">✦</span><span>头像装饰</span></div>
+    <p>一张照片，玩转每个节日 · 本地处理 · 无水印</p>
+  </div>
+</footer>
+
+<!-- RESULT MODAL -->
+<div class="modal" id="resultModal">
+  <div class="modal-card">
+    <h3>头像已生成</h3>
+    <p>手机端可长按图片保存到相册</p>
+    <canvas id="resultCanvas" width="1024" height="1024"></canvas>
+    <div class="modal-actions">
+      <button type="button" id="downloadBtn" class="btn btn-primary">下载 PNG</button>
+      <button type="button" id="downloadJpgBtn" class="btn">下载 JPG</button>
+      <button type="button" id="closeModalBtn" class="btn">关闭</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="assets/js/packs.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
